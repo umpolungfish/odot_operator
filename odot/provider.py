@@ -294,6 +294,19 @@ class DeepSeekProvider(HttpProvider):
         super().__init__(model, key, self.DEEPSEEK_BASE_URL, "deepseek")
 
 
+class NvidiaProvider(HttpProvider):
+    """NVIDIA NIM (integrate.api.nvidia.com) — OpenAI-compatible. Key: NVIDIA_API_KEY.
+
+    Model ids are vendor-qualified slugs (mistralai/...), kept verbatim.
+    """
+
+    NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+
+    def __init__(self, model: str = "mistralai/mistral-large-4-1t-a52b", api_key: Optional[str] = None):
+        key = api_key or os.environ.get("NVIDIA_API_KEY", "")
+        super().__init__(model, key, self.NVIDIA_BASE_URL, "nvidia")
+
+
 class OpenRouterProvider(HttpProvider):
     """OpenRouter — gateway to 200+ models.
 
@@ -405,6 +418,8 @@ def resolve_provider(model_str: str) -> LLMProvider:
             return DeepSeekProvider(model=model_id)
         elif prefix_lower == "openrouter":
             return OpenRouterProvider(model=model_id)
+        elif prefix_lower == "nvidia":
+            return NvidiaProvider(model=model_id)
         elif prefix_lower in LOCAL_BASE_URLS:
             base = LOCAL_BASE_URLS[prefix_lower]
             return LocalProvider(model=model_id, base_url=base)

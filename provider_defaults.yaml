@@ -62,6 +62,19 @@ providers:
         description: "Gemini 2.5 Pro via OpenRouter"
         use_cases: ["reasoning", "long-context"]
 
+  nvidia:
+    # NVIDIA NIM (integrate.api.nvidia.com) — OpenAI-compatible. Key: NVIDIA_API_KEY.
+    default_model: "mistralai/mistral-large-4-1t-a52b"
+    base_url: "https://integrate.api.nvidia.com/v1/chat/completions"
+    api_key_env: "NVIDIA_API_KEY"
+    max_tokens_default: 4096
+    temperature_default: 0.5
+    models:
+      - name: "mistralai/mistral-large-4-1t-a52b"
+        description: "Mistral Large 4 1T A52B (NVIDIA NIM) - reasoning"
+        max_tokens: 4096
+        use_cases: ["general", "reasoning", "analysis"]
+
   local:
     default_model: "llama3.2"
     base_url: "http://localhost:11434/v1"
